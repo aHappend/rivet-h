@@ -1,79 +1,60 @@
-# Rivet-H — Hashing and authentication RTL
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo.svg" width="420" alt="Vulcan">
+  </picture>
+  <h1>Rivet-H · Cryptographic Hashing & HMAC Message-Authentication Silicon</h1>
+  <p><strong>Synthesizable 100 MHz+ FIPS 180-4 SHA-256 Padding, Schedule & Compression Silicon · Intel Arria 10 GX Full-Shell STA & HIL</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/Target_FPGA-Intel_Arria_10_GX_(10AX115N3F40E2SG)-0f766e?style=flat-square" alt="FPGA">
+    <img src="https://img.shields.io/badge/Full--Shell_STA-4--Corner_100_MHz%2B_Closed-0f766e?style=flat-square" alt="STA">
+    <img src="https://img.shields.io/badge/Physical_Board_HIL-PCIe_Gen3x8_%2B_DDR4_Passed-1d4ed8?style=flat-square" alt="HIL">
+    <img src="https://img.shields.io/badge/Benchmarks-Matched_EPYC_CPU_%26_V100_GPU-334155?style=flat-square" alt="Benchmarks">
+    <img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="License">
+  </p>
+  <p>
+    <a href="https://github.com/aHappend/vulcan-showcase"><strong>Vulcan Showcase</strong></a> · <a href="https://github.com/aHappend/bellows-l">Bellows-L (LZ4)</a> · <a href="https://github.com/aHappend/billet-t">Billet-T (FFT)</a> · <a href="https://github.com/aHappend/billet-f">Billet-F (FIR)</a> · <a href="https://github.com/aHappend/crucible-g">Crucible-G (3D)</a> · <a href="https://github.com/aHappend/furnace-x">Furnace-X (DMA/CRC)</a> · <a href="https://github.com/aHappend/hammer-v">Hammer-V (RISC-V)</a> · <a href="https://github.com/aHappend/rivet-a">Rivet-A (AES-GCM)</a> · <a href="https://github.com/aHappend/rivet-h">Rivet-H (SHA-256)</a> · <a href="https://github.com/aHappend/swage-s">Swage-S (ISP)</a> · <a href="https://github.com/aHappend/sable">SABLE</a> · <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+  </p>
+</div>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Repository guide / 文件导航](REPOSITORY_GUIDE.md)
+---
 
-Documentation updated: 2026-11-17. This page describes a repository snapshot, not a live job dashboard.
+**Rivet-H** is the cryptographic digest and message-authentication line of the Rivet security family, implementing hardware FIPS 180-4 message padding, 64-round `W[t]` expansion, compression state machines, and asynchronous PCIe/DDR4 CDC integration (`RIVET-H1`; two-key `HMAC-SHA-256` engine `RIVET-H2` actively running v3.0 integration verification).
 
-## Overview
+## Vulcan 3.0 Full-Shell Silicon Signoff Matrix
 
-**Rivet-H** publishes chip RTL, technical reports and verification artifacts. SHA-2, HMAC, multichannel authentication and later SHA-3/post-quantum-oriented datapath research. Standard names do not imply external certification.
+All chips in `chips/` are synthesized, placed, routed, and timing-closed inside the **complete Intel Arria 10 GX PCIe Gen3x8 + DDR4-2133 platform shell** (`10AX115N3F40E2SG`, Quartus Prime Standard `17.1.0`) and executed on physical board hardware (`board_hil`) alongside matched `AMD EPYC 7662` CPU and `NVIDIA Tesla V100` GPU baselines.
 
-The chip project is public; Vulcan itself remains private and closed-source. Future public releases must be limited to chip technology and public reproducibility materials, excluding Vulcan internal architecture and operating materials. This refresh organizes documentation only; it is not a comprehensive disclosure audit of historical material and does not claim that the existing repository tree has undergone such clearance.
+| Generation | Chip | Architecture & Verification Scope | Full-Shell 4-Corner STA | Whole-Shell Utilization (`10AX115`) | Physical Board HIL | Deliverables |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Gen-1 (v3.0)** | [**RIVET-H1**](chips/rivet-h1/) | Streaming FIPS 180-4 SHA-256 digest engine · Hardware bit/length padder, 64-round message scheduler & CDC DDR4 bridge | **`126.57 MHz`** (`WNS +2.099 ns`)<br><sub>PCIe `276.70` · DDR4 `295.07 MHz`</sub> | `43,229 ALMs (10%)`<br><sub>`1 DSPs` · `174 M20K`</sub> | **PASSED**<br><sub>PCIe Gen3x8 + DDR4</sub> | [**`REPORT.pdf`**](chips/rivet-h1/REPORT.pdf) · [RTL](chips/rivet-h1/rtl/) |
 
-## Scope and evidence
+> **Active Pipeline Update:** `RIVET-H2` (v3.0 hardware `HMAC-SHA-256` inner/outer key engine) is actively running v3.0 full-shell integration verification.
 
-Use the [exact-directory result index](REPOSITORY_GUIDE.md). Functional simulation, synthesis, standalone/virtual-pin timing, board-bridge probing, workload readback and system-software execution are different evidence scopes. A pass at one scope does not establish another. Existing historical results are retained; this documentation refresh neither upgrades nor invalidates them.
+## Engineering Report Visual Preview
 
-Read timing, utilization and performance values from their specific records and applicability conditions; results from differently located copies are not merged. This page makes no fleet-wide claim of physical-board completion, full-model inference, physical Linux boot or measured power/energy efficiency.
-
-## Repository guide
-
-The [repository guide](REPOSITORY_GUIDE.md) lists existing source, constraints, tests, reports and result paths. Hyphenated, underscored and `chips/` directories can be different publication copies; none is silently designated authoritative, moved or deleted.
-
-Start reproduction from the selected chip’s public specification, test instructions and scripts. Tool, input and board requirements belong to that directory. Chip experiments were not rerun as part of this documentation update.
-
-## Existing chip directories
-
-| Chip / variant | Existing root paths | Public artifacts |
-| --- | --- | --- |
-| RIVET-H1 | [`rivet-h1/`](rivet-h1/) | [REPORT.md](rivet-h1/REPORT.md) · [REPORT.pdf](rivet-h1/REPORT.pdf) · [SHOWCASE_REPORT.pdf](rivet-h1/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](rivet-h1/SHOWCASE_REPORT.zh-CN.pdf) |
-| RIVET-H2 | [`rivet-h2/`](rivet-h2/) | [REPORT.md](rivet-h2/REPORT.md) · [REPORT.pdf](rivet-h2/REPORT.pdf) · [SHOWCASE_REPORT.pdf](rivet-h2/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](rivet-h2/SHOWCASE_REPORT.zh-CN.pdf) |
-| RIVET-H3 | [`rivet-h3/`](rivet-h3/) | [REPORT.md](rivet-h3/REPORT.md) · [REPORT.pdf](rivet-h3/REPORT.pdf) · [SHOWCASE_REPORT.pdf](rivet-h3/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](rivet-h3/SHOWCASE_REPORT.zh-CN.pdf) |
-| RIVET-H4 | [`rivet-h4/`](rivet-h4/) · [`rivet_h4/`](rivet_h4/) | [REPORT.md](rivet-h4/REPORT.md) · [REPORT.pdf](rivet-h4/REPORT.pdf) · [SHOWCASE_REPORT.pdf](rivet-h4/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](rivet-h4/SHOWCASE_REPORT.zh-CN.pdf) |
-| RIVET-H5 | [`rivet-h5/`](rivet-h5/) · [`rivet_h5/`](rivet_h5/) | [REPORT.md](rivet-h5/REPORT.md) · [REPORT.pdf](rivet-h5/REPORT.pdf) · [SHOWCASE_REPORT.pdf](rivet-h5/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](rivet-h5/SHOWCASE_REPORT.zh-CN.pdf) |
-
-## Architecture catalog and publications
-
-| Generation | Chip | Architecture / research scope | Record navigation | Reports |
-| --- | --- | --- | --- | --- |
-| **Gen-1** | [**RIVET-H1**](rivet-h1/) | FIPS 180-4 Streaming SHA-256 · Full Message-Length Accounting & Automatic 1/2-Block Padding | [Exact-directory records](REPOSITORY_GUIDE.md) | [**Whitepaper PDF**](rivet-h1/SHOWCASE_REPORT.pdf) · [**Engineering PDF**](rivet-h1/REPORT.pdf) |
-| **Gen-2** | [**RIVET-H2**](rivet-h2/) | RFC 2104 / 4231 HMAC-SHA-256 · Long-Key Normalization & Mid-Stream Context Save/Restore | [Exact-directory records](REPOSITORY_GUIDE.md) | [**Whitepaper PDF**](rivet-h2/SHOWCASE_REPORT.pdf) · [**Engineering PDF**](rivet-h2/REPORT.pdf) |
-| **Gen-3** | [**RIVET-H3**](rivet-h3/) | 4-Channel Tagged SHA-256 / SHA-512 (80-Round 64-Bit) & HMAC Multi-Context Authenticator | [Exact-directory records](REPOSITORY_GUIDE.md) | [**Whitepaper PDF**](rivet-h3/SHOWCASE_REPORT.pdf) · [**Engineering PDF**](rivet-h3/REPORT.pdf) |
-
-## Academic Product Whitepaper Visual Gallery
-
-### RIVET-H1 · Academic Whitepaper Preview ([`rivet-h1/SHOWCASE_REPORT.pdf`](rivet-h1/SHOWCASE_REPORT.pdf))
+### RIVET-H1 · Vulcan 3.0 Engineering Report Preview ([`chips/rivet-h1/REPORT.pdf`](chips/rivet-h1/REPORT.pdf))
 <table>
   <tr>
-    <td align="center" width="33%"><a href="rivet-h1/SHOWCASE_REPORT.pdf"><img src="rivet-h1/showcase_figures/page-1.png" width="100%" alt="RIVET-H1 Page 1"></a><br><sub><strong>Page 1 · Architecture & KPI Summary</strong></sub></td>
-    <td align="center" width="33%"><a href="rivet-h1/SHOWCASE_REPORT.pdf"><img src="rivet-h1/showcase_figures/page-2.png" width="100%" alt="RIVET-H1 Page 2"></a><br><sub><strong>Page 2 · Experimental Benchmarks & Parity</strong></sub></td>
-    <td align="center" width="33%"><a href="rivet-h1/SHOWCASE_REPORT.pdf"><img src="rivet-h1/showcase_figures/page-3.png" width="100%" alt="RIVET-H1 Page 3"></a><br><sub><strong>Page 3 · Arria 10 STA, HIL & Scaling</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/rivet-h1/REPORT.pdf"><img src="chips/rivet-h1/report_preview/page-1.png" width="100%" alt="RIVET-H1 Page 1"></a><br><sub><strong>Page 1 · Executive Summary & Architecture</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/rivet-h1/REPORT.pdf"><img src="chips/rivet-h1/report_preview/page-2.png" width="100%" alt="RIVET-H1 Page 2"></a><br><sub><strong>Page 2 · Microarchitecture & Verification</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/rivet-h1/REPORT.pdf"><img src="chips/rivet-h1/report_preview/page-3.png" width="100%" alt="RIVET-H1 Page 3"></a><br><sub><strong>Page 3 · Full-Shell STA, HIL & Benchmarks</strong></sub></td>
   </tr>
 </table>
 
-### RIVET-H2 · Academic Whitepaper Preview ([`rivet-h2/SHOWCASE_REPORT.pdf`](rivet-h2/SHOWCASE_REPORT.pdf))
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="rivet-h2/SHOWCASE_REPORT.pdf"><img src="rivet-h2/showcase_figures/page-1.png" width="100%" alt="RIVET-H2 Page 1"></a><br><sub><strong>Page 1 · Architecture & KPI Summary</strong></sub></td>
-    <td align="center" width="33%"><a href="rivet-h2/SHOWCASE_REPORT.pdf"><img src="rivet-h2/showcase_figures/page-2.png" width="100%" alt="RIVET-H2 Page 2"></a><br><sub><strong>Page 2 · Experimental Benchmarks & Parity</strong></sub></td>
-    <td align="center" width="33%"><a href="rivet-h2/SHOWCASE_REPORT.pdf"><img src="rivet-h2/showcase_figures/page-3.png" width="100%" alt="RIVET-H2 Page 3"></a><br><sub><strong>Page 3 · Arria 10 STA, HIL & Scaling</strong></sub></td>
-  </tr>
-</table>
+## Clean Repository Structure
 
-### RIVET-H3 · Academic Whitepaper Preview ([`rivet-h3/SHOWCASE_REPORT.pdf`](rivet-h3/SHOWCASE_REPORT.pdf))
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="rivet-h3/SHOWCASE_REPORT.pdf"><img src="rivet-h3/showcase_figures/page-1.png" width="100%" alt="RIVET-H3 Page 1"></a><br><sub><strong>Page 1 · Architecture & KPI Summary</strong></sub></td>
-    <td align="center" width="33%"><a href="rivet-h3/SHOWCASE_REPORT.pdf"><img src="rivet-h3/showcase_figures/page-2.png" width="100%" alt="RIVET-H3 Page 2"></a><br><sub><strong>Page 2 · Experimental Benchmarks & Parity</strong></sub></td>
-    <td align="center" width="33%"><a href="rivet-h3/SHOWCASE_REPORT.pdf"><img src="rivet-h3/showcase_figures/page-3.png" width="100%" alt="RIVET-H3 Page 3"></a><br><sub><strong>Page 3 · Arria 10 STA, HIL & Scaling</strong></sub></td>
-  </tr>
-</table>
+```text
+rivet-h/
+├── README.md               # Formal English documentation
+├── README.zh-CN.md         # Formal Simplified Chinese documentation
+├── brand/                  # Light/dark vector identity assets
+├── chips/
+│   └── rivet-h1/          # RIVET-H1 (RTL, tests, STA/HIL receipts, REPORT.pdf)
+├── archive-v2/             # Deduplicated pre-3.0 historical design snapshots
+└── LICENSE                 # MIT License
+```
 
-## Related projects
+## Historical Pre-3.0 Archive (`archive-v2/`)
 
-- AI / embeddings: [Anvil-Q](https://github.com/aHappend/anvil-q), [Anvil-E](https://github.com/aHappend/anvil-e), [Anvil-QN](https://github.com/aHappend/anvil-qn), [Anvil-EN](https://github.com/aHappend/anvil-en), [Anvil-D](https://github.com/aHappend/anvil-d).
-- Systems: [Hammer-V](https://github.com/aHappend/hammer-v), [Furnace-X](https://github.com/aHappend/furnace-x).
-- DSP / vision: [Billet-F](https://github.com/aHappend/billet-f), [Billet-T](https://github.com/aHappend/billet-t), [Swage-S](https://github.com/aHappend/swage-s).
-- Data / security / graphics: [Bellows-L](https://github.com/aHappend/bellows-l), [Bellows-N](https://github.com/aHappend/bellows-n), [Rivet-A](https://github.com/aHappend/rivet-a), [Rivet-H](https://github.com/aHappend/rivet-h), [Crucible-G](https://github.com/aHappend/crucible-g), [SABLE](https://github.com/aHappend/sable).
-- [Public fleet catalog](https://github.com/aHappend/vulcan-showcase). Related independent research: [ACE-2](https://github.com/aHappend/ace-2), [ACE-3](https://github.com/aHappend/ace-3); these retain their own provenance and acceptance boundaries.
-- DSpark is a research direction, not a published chip delivery in this repository; no implementation or repository link is asserted here.
+Earlier pre-3.0 exploration snapshots ([`rivet-h2`](archive-v2/rivet-h2/), [`rivet-h3`](archive-v2/rivet-h3/), [`rivet-h4`](archive-v2/rivet-h4/), [`rivet-h5`](archive-v2/rivet-h5/)) are retained cleanly under [`archive-v2/`](archive-v2/README.md) with explicit standalone/simulation scope boundaries, separate from the full-shell silicon-verified `chips/` lineup above.
