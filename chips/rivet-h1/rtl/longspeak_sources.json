@@ -1,0 +1,14 @@
+{
+  "schema": "vulcan-longspeak-sources/v1",
+  "sources": [
+    "rtl/rivet_h1_length.sv",
+    "rtl/rivet_h1_pad.sv",
+    "rtl/rivet_h1_schedule.sv",
+    "rtl/rivet_h1_compress.sv",
+    "rtl/rivet_h1_top.sv",
+    "rtl/rivet_h1_cdc.sv",
+    "rtl/rivet_h1_ddr.sv",
+    "rtl/vulcan_role.sv",
+    "rtl/vulcan_role.sdc"
+  ]
+}

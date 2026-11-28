@@ -1,0 +1,230 @@
+{
+  "schema": "vulcan-black-box-vectors/v1",
+  "provenance": {
+    "reference": "tests/model.py FIPS 180-4 compression and padding; RFC 2104 HMAC construction",
+    "crosscheck": "Python hashlib SHA-256 and hmac; RFC 4231 section 4 (full digest except case 5 prefix)",
+    "shake256_seed_template": "RIVET_H2/NETSYS17/HIL/v2/<vector-id>/<field-name>",
+    "model_source": {
+      "path": "tests/model.py",
+      "sha256": "75acb51a1bb3f3085d6e70e8f765ee974fd2756d83b3c64614fe62c270c48685"
+    }
+  },
+  "cases": {
+    "rfc4231_1": {
+      "input": {
+        "path": "tests/board_vectors/rfc4231_1.json",
+        "sha256": "482b6485a0e5372a731122ffb6cb9c468691463aa9e7a6ebaefb8b063b9fd0e8"
+      },
+      "expected": {
+        "path": "tests/board_vectors/rfc4231_1.bin",
+        "sha256": "cbd6dfff304b7b625591a9aa45622d5ea69a1c97789481240fa6a211211abd2c"
+      },
+      "output_hex": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "rfc4231_case": 1,
+        "published_hex": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7"
+      }
+    },
+    "rfc4231_2": {
+      "input": {
+        "path": "tests/board_vectors/rfc4231_2.json",
+        "sha256": "a8670c722a1fd1ce990346c4eb4657b3689d025f77bd3da5e2d117834a459c8b"
+      },
+      "expected": {
+        "path": "tests/board_vectors/rfc4231_2.bin",
+        "sha256": "86ea816be859ea16764f6371c1b0e0b5577efb5e6e72b20ed5f683c503f8e80f"
+      },
+      "output_hex": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "rfc4231_case": 2,
+        "published_hex": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+      }
+    },
+    "rfc4231_3": {
+      "input": {
+        "path": "tests/board_vectors/rfc4231_3.json",
+        "sha256": "381c92270b36d4d611e8eb0a55150218b2ef32ff60655cd9d8d17a3b679255bb"
+      },
+      "expected": {
+        "path": "tests/board_vectors/rfc4231_3.bin",
+        "sha256": "788528a9c6c97b7907178ec793e3b6c46472244e5fb057f508be5d6c846658cc"
+      },
+      "output_hex": "773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "rfc4231_case": 3,
+        "published_hex": "773ea91e36800e46854db8ebd09181a72959098b3ef8c122d9635514ced565fe"
+      }
+    },
+    "rfc4231_4": {
+      "input": {
+        "path": "tests/board_vectors/rfc4231_4.json",
+        "sha256": "65aa9043b6b2b2c4d05272526e271e0d31b1fd4cb400289aa8648dd7bc690d72"
+      },
+      "expected": {
+        "path": "tests/board_vectors/rfc4231_4.bin",
+        "sha256": "8a8d72600f896dd8ba7c59fe51f1636f90a53e42828a933996149a0c1b2799b7"
+      },
+      "output_hex": "82558a389a443c0ea4cc819899f2083a85f0faa3e578f8077a2e3ff46729665b",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "rfc4231_case": 4,
+        "published_hex": "82558a389a443c0ea4cc819899f2083a85f0faa3e578f8077a2e3ff46729665b"
+      }
+    },
+    "rfc4231_5": {
+      "input": {
+        "path": "tests/board_vectors/rfc4231_5.json",
+        "sha256": "32c6d236bdccadc4a8f1e4680d0df4a11f5bbe221d73f83df1cea86528a3d8ac"
+      },
+      "expected": {
+        "path": "tests/board_vectors/rfc4231_5.bin",
+        "sha256": "6de224b36df5ace0faf62c441e4ed083454d559f2cadb7b97339a54eaf437133"
+      },
+      "output_hex": "a3b6167473100ee06e0c796c2955552bfa6f7c0a6a8aef8b93f860aab0cd20c5",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "rfc4231_case": 5,
+        "published_hex": "a3b6167473100ee06e0c796c2955552b"
+      }
+    },
+    "rfc4231_6": {
+      "input": {
+        "path": "tests/board_vectors/rfc4231_6.json",
+        "sha256": "aa05c01fe28f91ea573fc227cdbdc1e210708575b012fef744e120beebb752e9"
+      },
+      "expected": {
+        "path": "tests/board_vectors/rfc4231_6.bin",
+        "sha256": "11831f7f548b9a0803e481d1ec6d65d8682436624639e929de3abf201dc5ac9b"
+      },
+      "output_hex": "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "rfc4231_case": 6,
+        "published_hex": "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54"
+      }
+    },
+    "rfc4231_7": {
+      "input": {
+        "path": "tests/board_vectors/rfc4231_7.json",
+        "sha256": "b19cbe3339b580a3b8d2a1f5394e359e83ffca339ea412504855b30f3229bea0"
+      },
+      "expected": {
+        "path": "tests/board_vectors/rfc4231_7.bin",
+        "sha256": "cc53540e29f7f5514d6516a41ec587308f9e60515f196dc78ac92e3cf9e90988"
+      },
+      "output_hex": "9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "rfc4231_case": 7,
+        "published_hex": "9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2"
+      }
+    },
+    "dual_key_interleaved": {
+      "input": {
+        "path": "tests/board_vectors/dual_key_interleaved.json",
+        "sha256": "bec774d75cf6091c87efe5cae974ce1a71e2d32457bc795e80e1d6b354e314da"
+      },
+      "expected": {
+        "path": "tests/board_vectors/dual_key_interleaved.bin",
+        "sha256": "1b82456ae36925ff5a0d03728e6ff0450c517101e038d535c333f9448098ac0c"
+      },
+      "output_hex": "c572a692ce6bc54739ef3a16d9f78ca866e96a678e3743693f938ca377a0400bf7ce75e69e23b1e127fbc18d075bef76d5d77e1c5d279a65d444e4d03f4c6e2b",
+      "completion_order": [
+        "a",
+        "b"
+      ],
+      "provenance": {
+        "generator": "SHAKE256",
+        "field_lengths_bytes": {
+          "a_message_hex": 257,
+          "a_key_hex": 20,
+          "b_message_hex": 301,
+          "b_key_hex": 131
+        }
+      }
+    },
+    "sha_hmac_mode_switch": {
+      "input": {
+        "path": "tests/board_vectors/sha_hmac_mode_switch.json",
+        "sha256": "5291330671b05f7996265c6c0c7060832f335933d98e6a60486dbd358de5b8bf"
+      },
+      "expected": {
+        "path": "tests/board_vectors/sha_hmac_mode_switch.bin",
+        "sha256": "e4ec8eca404fdb0f28ea43d1037d9b112ba146704094358d8b5c1a44510798eb"
+      },
+      "output_hex": "559a38989b27db50ec057295b2d66ab479d20032a2e7eceeb2edf36d64e43026edd02fa5b3c96918141e23d6fa957cb8b0f1dde184610c876a12d6fd7d28c9bc3333d4c2785b94e8106c166abda64c291e2acdd67c5981fd90edb07bc45edd3d",
+      "completion_order": [
+        "sha_55",
+        "hmac_empty_key_56",
+        "sha_64"
+      ],
+      "provenance": {
+        "generator": "SHAKE256",
+        "field_lengths_bytes": {
+          "sha_55_message_hex": 55,
+          "hmac_empty_key_56_message_hex": 56,
+          "sha_64_message_hex": 64
+        }
+      }
+    },
+    "hmac_stress_16k": {
+      "input": {
+        "path": "tests/board_vectors/hmac_stress_16k.json",
+        "sha256": "7c972d75496a1fd8cebd82f115ef25fb33a8084ba22131c3166b745689b59e4a"
+      },
+      "expected": {
+        "path": "tests/board_vectors/hmac_stress_16k.bin",
+        "sha256": "b7418c074ed423ffa8a06626f50aba29c9b3c3a1668c06c00c76a71bd69a776d"
+      },
+      "output_hex": "54979d2677792d4e7640c5a4adf441e5a44ce26782abe969c37a3e69bd766dd1",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "generator": "SHAKE256",
+        "field_lengths_bytes": {
+          "message_hex": 16384,
+          "key_hex": 64
+        }
+      }
+    },
+    "hmac_stress_64k": {
+      "input": {
+        "path": "tests/board_vectors/hmac_stress_64k.json",
+        "sha256": "dd2b5c643b6778f2ca8c1ff9f6472be73a9a90fe5c0ae1ec66c018b4e1bda01c"
+      },
+      "expected": {
+        "path": "tests/board_vectors/hmac_stress_64k.bin",
+        "sha256": "9813cbdbf9fc80ae4ae8fce2e47e612e6c99404d562df63c7f6ac56160d38034"
+      },
+      "output_hex": "ec70768fc5199b2eae1eb59b99a8dec6cd26002b0f312beda240b64fbecded15",
+      "completion_order": [
+        "digest"
+      ],
+      "provenance": {
+        "generator": "SHAKE256",
+        "field_lengths_bytes": {
+          "message_hex": 65536,
+          "key_hex": 131
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "vulcan-longspeak-sources/v1",
+  "sources": [
+    "rtl/rivet_h2_schedule.sv",
+    "rtl/rivet_h2_compress.sv",
+    "rtl/rivet_h2_stream.sv",
+    "rtl/rivet_h2_hmac.sv",
+    "rtl/rivet_h2_context.sv",
+    "rtl/rivet_h2_top.sv",
+    "rtl/rivet_h2_reset.sv",
+    "rtl/rivet_h2_ddr.sv",
+    "rtl/rivet_h2_dma.sv",
+    "rtl/Role_RivetH2.sv",
+    "rtl/vulcan_role.sv",
+    "rtl/vulcan_role.sdc"
+  ]
+}

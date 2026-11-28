@@ -1,0 +1,14 @@
+{
+  "schema": "rivet-h2-matched-workloads/v1",
+  "seed": "45d2b2dc811bdea202dd064d1cf13a03",
+  "warmup_batches": 2,
+  "sample_batches": 7,
+  "workloads": [
+    {"id": "authenticated_records", "jobs": 32, "sizes": [55, 96, 512, 1024], "keys": [32], "reuse": true, "lanes": 1},
+    {"id": "packets", "jobs": 32, "sizes": [64, 128, 576, 1500], "keys": [0, 64, 65], "reuse": false, "lanes": 1},
+    {"id": "storage_blocks", "jobs": 24, "sizes": [512, 4096], "keys": [], "reuse": false, "lanes": 1},
+    {"id": "file_chunks", "jobs": 16, "sizes": [4096, 16384, 65536], "keys": [], "reuse": false, "lanes": 1},
+    {"id": "interleaved_streams", "jobs": 16, "sizes": [259, 1025, 1472, 4096], "keys": [-1, 0, 64, 131], "reuse": false, "lanes": 4},
+    {"id": "board_workloads", "oracle_rows": ["sha_abc", "sha_pad_56", "hmac_long_key"]}
+  ]
+}
